@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dice Lab · GAME Volume 01 · Wren &amp; Reason</title>
+<style>
+:root{--paper:#FBF5E8;--green:#3F6B3A;--deep:#2C4A28;--gold:#A5762F;--ink:#242821;--line:#cbcbb9;--butter:#ffdb8b;--white:#fffefa;--mint:#e6eddf;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{font:18px/1.45 Arial,sans-serif;color:var(--ink);background:var(--paper);scroll-padding:1.3rem}
+body,h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;color:var(--deep);text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,4.35rem);color:var(--paper);letter-spacing:-.04em}
+h2{font-size:clamp(1.65rem,3vw,2.12rem);letter-spacing:-.025em}
+h3{font-size:1.46rem}
+button,input,select,summary{min-height:52px;min-width:52px;border:2px solid var(--deep);border-radius:9px;font:inherit;font-weight:700;color:var(--deep);background:var(--white);padding:.5rem .85rem;cursor:pointer}
+button.primary{background:var(--deep);color:white}button.gold{background:var(--butter)}
+button:disabled{cursor:default;background:#eaeae0;border-color:#c3c4b6;color:#474e40}
+button:hover:enabled,summary:hover{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:4px solid #07599a;outline-offset:4px;box-shadow:0 0 0 4px white}
+[hidden]{display:none!important}
+.wrap{width:min(1210px,94%);margin:auto}
+header{background:var(--deep);color:var(--paper);border-bottom:5px solid var(--gold)}
+.mast,.row,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.mast{flex-wrap:nowrap;padding:23px 0 26px}
+.brand,.eyebrow{font-weight:700;letter-spacing:.055em}
+.brand{color:var(--butter)}.eyebrow{color:var(--green)}
+.hero{max-width:245px;width:24%;height:auto}
+.right{width:min(300px,28%);display:grid;gap:11px}
+.rail{background:#f5f4e4;border-radius:10px;height:10px;overflow:hidden}
+#fill{height:100%;background:var(--butter);transition:width .2s}
+main{padding:24px 0}
+.bar{margin-bottom:19px}
+.row>*{flex:1}
+.layout{display:grid;grid-template-columns:minmax(0, .96fr) minmax(0,1.14fr);gap:22px;align-items:start}
+article,aside,.block{border:1px solid var(--line);background:var(--white);border-radius:17px;padding:clamp(18px,2.35vw,32px);box-shadow:0 3px 0 #292d1d0c}
+article{border-top:6px solid var(--green)}
+aside{border-top:6px solid var(--gold)}
+article>*+*,aside>*+*,.block>*+*{margin-top:17px}
+label{display:block;font-weight:700}
+label select,label input{width:100%;margin-top:6px}
+select{padding-left:.65rem}
+input{cursor:text}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wide{grid-column:1/-1}
+#ruleText{line-height:1.5}
+.strip{display:flex;flex-wrap:wrap;gap:4px}
+.strip span{width:calc(10% - 4px);font-size:18px;min-height:32px;display:grid;place-items:center;background:var(--mint);border-radius:4px;font-weight:bold;font-variant-numeric:tabular-nums}
+.strip .flag{background:var(--deep);color:#fff}.strip .special{background:var(--butter);box-shadow:inset 0 -4px var(--gold)}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-variant-numeric:tabular-nums}
+.numbers div{background:var(--mint);border-radius:11px;padding:14px;color:var(--deep);line-height:1.3}
+.numbers strong{display:block;font-size:clamp(1.7rem,3.25vw,2.6rem);letter-spacing:-.045em;line-height:1.2}
+.numbers div:nth-child(2){background:var(--deep);color:var(--white)}
+#chart{width:100%;display:block;overflow:visible;margin:9px 0 6px}
+.tag{font-weight:700;color:var(--deep)}
+figcaption{padding:.7rem 0 0;border-top:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.25rem}
+details[open] summary:after{content:'−'}
+table{width:100%;border-collapse:collapse;margin:14px auto 6px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 6px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--deep)}
+tr.selected{font-weight:bold;background:#fff0ca}
+.list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.list button{text-align:left;display:grid;gap:6px;align-content:space-between}
+.list button span:last-child{font-weight:400}
+.list button[aria-current=true]{background:var(--mint);border-left-width:7px}
+#unlockArea{border-left:6px solid var(--gold);margin-top:22px}
+#access{max-width:490px;display:flex;gap:12px;align-items:end}
+#access label{flex:1}
+#code{letter-spacing:.22em}
+#msg{font-weight:bold;color:#803412}
+#msg:empty,#notice:empty{display:none}
+#progress{color:var(--paper);font-weight:bold}
+#catalog{margin-bottom:20px}
+#notice{margin:0 0 16px;font-weight:bold}
+.controls{display:flex;gap:10px;flex-wrap:wrap}
+#confirm{border-top:2px solid var(--line);padding:20px 0}
+footer{border-top:1px solid var(--line);padding:24px 0 38px;margin-top:24px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.list{grid-template-columns:1fr 1fr}.right{width:34%}.mast{flex-wrap:wrap}.hero{width:19%}.wrap{width:min(94%,720px)}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.list{grid-template-columns:1fr}.mast{padding:17px 0;gap:15px}.brand{letter-spacing:.01em}.right{width:100%;grid-template-columns:1fr auto;align-items:center;gap:6px 16px}.right button{grid-area:1/2/3/3}.hero{width:25%}.mast>div:first-child{max-width:70%}.bar{gap:7px}.bar button{padding:9px 11px}main{padding-top:16px}.bar .tag{flex-basis:100%;order:-1}.numbers div{padding:11px 8px}.numbers strong{font-size:1.6rem}.layout{gap:16px}.row{gap:8px}.row button{padding:8px 10px}article,aside,.block{padding:17px 15px}.eyebrow{letter-spacing:0}.settings{gap:11px}.strip span{font-size:18px}.strip{gap:3px}#access{flex-wrap:wrap}#access label{min-width:116px}th,td{padding:8px 3px}.numbers{gap:7px}}
+@media(max-width:365px){.numbers,.settings{grid-template-columns:1fr}.strip span{width:calc(20% - 3px)}.hero{display:none}.mast>div:first-child{max-width:100%}.row{display:grid;grid-template-columns:1fr}#access{display:grid;grid-template-columns:1fr}.right button{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+details[open]>p{margin:14px 2px}
+#custom{background:#f9efd6;padding:14px;border-left:4px solid var(--gold)}
+@media(max-width:620px){nav.bar{display:grid;grid-template-columns:1fr 1fr}nav.bar .tag{grid-area:1/1/2/3}nav.bar #unlockLink{grid-column:1/-1}nav.bar button{width:100%}}
+@media(min-width:366px) and (max-width:430px){.numbers strong{font-size:1.44rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<div><p class="brand">WREN &amp; REASON</p><h1>Dice Lab</h1><p>GAME · Volume 01</p></div>
+<svg class="hero" viewBox="0 0 246 118" aria-hidden="true">
+<path d="M9 98 C36 123 86 96 105 80 S171 8 224 40" stroke="#ffdb8b" fill="none" stroke-width="3" stroke-dasharray="5 8"/>
+<g transform="translate(12 17) rotate(-9 34 34)"><rect width="65" height="65" rx="12" fill="#FBF5E8"/><g fill="#2C4A28"><circle cx="16" cy="16" r="5"/><circle cx="49" cy="16" r="5"/><circle cx="32.5" cy="32.5" r="5"/><circle cx="16" cy="49" r="5"/><circle cx="49" cy="49" r="5"/></g></g>
+<g transform="translate(84 43) rotate(12 32 32)"><rect width="62" height="62" rx="12" fill="#ffdb8b"/><g fill="#2C4A28"><circle cx="15" cy="15" r="5"/><circle cx="31" cy="31" r="5"/><circle cx="47" cy="47" r="5"/></g></g>
+<path d="M184 100V35h53v65" stroke="#ffdb8b" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path fill="#FBF5E8" d="M186 37h49v24h-49z"/><path fill="#2c4a28" d="M186 37h12v12h-12zM210 37h12v12h-12zM198 49h12v12h-12zM222 49h13v12h-13z"/>
+</svg>
+<div class="right"><p id="progress"></p><div class="rail" aria-hidden="true"><div id="fill"></div></div><button class="gold" id="browse" aria-controls="catalog" aria-expanded="false">Experiments</button></div>
+</div></header>
+<main class="wrap">
+<section id="catalog" class="block" hidden><h2>All 24 experiments</h2><p id="catalogNote"></p><div class="list" id="list"></div><button id="close">Close list</button></section>
+<nav class="bar" aria-label="Experiment navigation"><button id="prev">← Previous</button><div id="position" class="tag"></div><button id="next">Next →</button><button id="unlockLink">Enter book code</button></nav>
+<p role="status" id="notice" aria-live="polite"></p>
+<div class="layout">
+<article aria-labelledby="title">
+<p id="kicker" class="eyebrow"></p>
+<h2 id="title" tabindex="-1"></h2>
+<p id="ruleText"></p>
+<div id="track" class="strip" aria-hidden="true"></div>
+<p id="trackNote" class="tag"></p>
+<div class="settings">
+<label>Dice<select id="dice"><option value="1d6">1d6</option><option value="2d6">2d6</option></select></label>
+<label>Gate at<select id="gate"></select></label>
+<label class="wide">Finish rule<select id="rule"><option value="may overshoot">May overshoot</option><option value="exact landing">Exact landing</option></select></label>
+<label class="wide" id="jumpWrap" hidden>From square 6, jump to<select id="jump"></select></label>
+<label id="deadlineLabel" class="wide"><span id="deadlineName">Finish by turn</span><select id="deadline"></select></label>
+</div>
+<p id="custom" hidden></p>
+<div class="row"><button id="restore">Book settings</button><button class="primary" id="done">Mark complete</button></div>
+</article>
+<aside aria-labelledby="results">
+<h2 id="results">At the gate</h2>
+<div aria-live="polite" aria-atomic="true" id="numbers" class="numbers"></div>
+<p class="tag" id="eventual"></p>
+<figure><h3 id="chartTitle">Finishing turns</h3><svg id="chart" role="img" aria-labelledby="svgTitle svgDesc"></svg><figcaption id="caption"></figcaption></figure>
+<details id="showTable"><summary>Results table</summary><p id="tableIntro"></p>
+<table><thead><tr><th scope="col" id="unit">Turn</th><th scope="col">On</th><th scope="col">By</th><th scope="col">Still in</th></tr></thead><tbody id="table"></tbody></table>
+<div class="row"><button id="earlier">Earlier</button><button id="later">Later</button></div></details>
+<details><summary>How it works</summary><p>Each roll splits the chance at a square among all possible faces. For two dice, the calculation uses all 36 ordered pairs. It carries the unfinished share forward and adds it to the mean at each step. A skipped turn counts. Extra rolls stay in the same turn.</p><p>In an exact race with two dice, use one die when one square remains. In a race for two, A wins if both would finish in the same round. A partial last round counts.</p><p>The chart and table show up to 60 turns or rounds in groups of 12. The calculation continues beyond 60 until the unfinished share falls below one part in ten quadrillion. Percentages are rounded separately.</p></details>
+</aside></div>
+<section class="block" id="unlockArea"><h2>Open all 24 experiments</h2><p>Find the four-digit code on the Bonus Online Dice Lab page of your GAME Volume 01 book.</p><p>See page 243. Experiments 01 and 02 are already open.</p><div id="access"><label>Book code<input type="text" maxlength="4" autocomplete="off" inputmode="numeric" id="code" aria-describedby="msg"></label><button id="unlock" class="primary">Unlock all</button></div><p id="msg" role="status" aria-live="polite"></p></section>
+<footer class="bar"><span id="storage">Progress is saved on this device.</span><button id="reset">Reset progress</button></footer>
+<div hidden id="confirm"><p>Clear your completed experiments and settings, and lock the book again?</p><div class="controls"><button id="cancel">Keep progress</button><button id="clear" class="primary">Clear and lock</button></div></div>
+</main>
+<script>
+"use strict";
+const book=[{"id":1,"title":"One Die to Twenty — May Overshoot","page":23,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish.","track_length":20,"horizon":6,"unit":"turns","variant":"standard"},{"id":2,"title":"One Die to Twenty — Exact Landing","page":28,"dice":"1d6","rule":"exact landing","instructions":"Land on the gate to finish. If the roll is too high, stay put and end your turn.","track_length":20,"horizon":6,"unit":"turns","variant":"standard"},{"id":3,"title":"One Die to Thirty — May Overshoot","page":33,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish.","track_length":30,"horizon":9,"unit":"turns","variant":"standard"},{"id":4,"title":"One Die to Thirty — Exact Landing","page":38,"dice":"1d6","rule":"exact landing","instructions":"Land on the gate to finish. If the roll is too high, stay put and end your turn.","track_length":30,"horizon":9,"unit":"turns","variant":"standard"},{"id":5,"title":"Two Dice to Twenty — May Overshoot","page":43,"dice":"2d6","rule":"may overshoot","instructions":"Add both dice. Reach or pass the gate to finish.","track_length":20,"horizon":3,"unit":"turns","variant":"standard"},{"id":6,"title":"Two Dice to Twenty — Exact Landing","page":48,"dice":"2d6","rule":"exact landing","instructions":"Add both dice. Land on the gate to finish. If the roll is too high, stay put and end your turn. With one square left, use just one die until you roll a one.","track_length":20,"horizon":3,"unit":"turns","variant":"standard"},{"id":7,"title":"Two Dice to Thirty — May Overshoot","page":53,"dice":"2d6","rule":"may overshoot","instructions":"Add both dice. Reach or pass the gate to finish.","track_length":30,"horizon":5,"unit":"turns","variant":"standard"},{"id":8,"title":"Two Dice to Thirty — Exact Landing","page":58,"dice":"2d6","rule":"exact landing","instructions":"Add both dice. Land on the gate to finish. If the roll is too high, stay put and end your turn. With one square left, use just one die until you roll a one.","track_length":30,"horizon":5,"unit":"turns","variant":"standard"},{"id":9,"title":"One Die from Five Squares Out — May Overshoot","page":63,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish.","track_length":5,"horizon":2,"unit":"turns","variant":"standard"},{"id":10,"title":"One Die from Five Squares Out — Exact Landing","page":68,"dice":"1d6","rule":"exact landing","instructions":"Land on the gate to finish. If the roll is too high, stay put and end your turn.","track_length":5,"horizon":2,"unit":"turns","variant":"standard"},{"id":11,"title":"One Die from One Square Out — Exact Landing","page":73,"dice":"1d6","rule":"exact landing","instructions":"Land on the gate to finish. If the roll is too high, stay put and end your turn.","track_length":1,"horizon":6,"unit":"turns","variant":"standard"},{"id":12,"title":"Roll a Six, Lose a Turn","page":78,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Move on a six, then skip your next turn unless you finished. Count the skipped turn.","track_length":20,"horizon":6,"unit":"turns","variant":"skip after six"},{"id":13,"title":"Roll a Six, Roll Again","page":83,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Move on every roll. After each six, roll again in the same turn unless you finished.","track_length":20,"horizon":6,"unit":"turns","variant":"chain sixes"},{"id":14,"title":"First Roll of a Six Moves Twice","page":88,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. The first six of the race moves you twelve squares. After that, a six moves you six.","track_length":20,"horizon":6,"unit":"turns","variant":"double first six"},{"id":15,"title":"Two Players, One Die: Is the First Player Ahead?","page":93,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Both pawns start at zero. A rolls first, then B. Stop at the first win. Count the last round even if only A rolled.","track_length":20,"horizon":5,"unit":"rounds","variant":"equal starts"},{"id":16,"title":"Starting Five Squares Apart: Player A at 5, Player B at 10","page":98,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Start A at 5 and B at 10. A rolls first, then B. Stop at the first win. Count the last round even if only A rolled.","track_length":20,"horizon":3,"unit":"rounds","variant":"staggered starts"},{"id":17,"title":"The Shortcut Square","page":103,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Land on 8 and move straight to 14 on the same turn. Passing 8 has no effect.","track_length":20,"horizon":6,"unit":"turns","variant":"shortcut"},{"id":18,"title":"The Rest Square","page":108,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Land on 8 and skip your next turn. Count the skipped turn. Passing 8 has no effect.","track_length":20,"horizon":6,"unit":"turns","variant":"rest"},{"id":19,"title":"The Slide-Back Square","page":113,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Every time you land on 12, slide back to 7 on the same turn. Passing 12 has no effect.","track_length":20,"horizon":6,"unit":"turns","variant":"slide"},{"id":20,"title":"Calling a Twelve Before You Roll","page":118,"dice":"2d6","rule":"may overshoot","instructions":"Add both dice. Reach or pass the gate to finish. Call twelve before your first roll. An opening twelve wins at once. Otherwise, move by the sum, starting with that first roll.","track_length":20,"horizon":3,"unit":"turns","variant":"opening call"},{"id":21,"title":"The Shape of the Curve: Most Common Number of Turns","page":123,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Tally each finishing turn separately. Find the turn with the most finishes.","track_length":20,"horizon":6,"unit":"turns","variant":"mode"},{"id":22,"title":"The Last Step: Waiting from Five Squares Out","page":128,"dice":"1d6","rule":"exact landing","instructions":"Land on the gate to finish. If the roll is too high, stay put and end your turn. Count every turn you spend waiting, including the one that gets you home.","track_length":5,"horizon":6,"unit":"turns","variant":"last five"},{"id":23,"title":"One Die or Two Dice? The Same Thirty-Square Gate","page":133,"dice":"2d6","rule":"may overshoot","instructions":"Add both dice. Reach or pass the gate to finish. Compare this race with the one-die version in Experiment 03.","track_length":30,"horizon":5,"unit":"turns","variant":"compare dice"},{"id":24,"title":"Design Your Own Rule","page":138,"dice":"1d6","rule":"may overshoot","instructions":"Reach or pass the gate to finish. Try this rule first. Land on 6 and jump to 9 on the same turn. Passing 6 has no effect.","track_length":18,"horizon":5,"unit":"turns","variant":"custom shortcut"}];
+const by=id=>document.getElementById(id), two=n=>String(n).padStart(2,'0');
+const key="wr.game.vol01.dicelab.v1";
+const init=()=>({open:false,id:1,done:[],prefs:{}});
+let state=init(),dbOK=true;
+try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.done)&&saved.prefs&&Number.isInteger(saved.id)&&saved.id>=1&&saved.id<=(saved.open?24:2))state=saved;}catch(e){dbOK=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){dbOK=false}if(!dbOK)by('storage').textContent='Storage is unavailable. Keep this tab open to retain changes.'}
+const chance=x=>x>0&&x<.00005?'<0.01%':x>.99995&&x<1?'>99.99%':(x*100).toFixed(2)+'%';
+function compute(id,L,dice,rule,jump=9){
+ const exact=rule==='exact landing',pair=dice==='2d6',race=id===15||id===16;
+ const cache=new Map();
+ function edges(z){
+  if(cache.has(z))return cache.get(z);
+  const x=Math.floor(z/3),flag=z%3; // 0 active, 1 unused boost or call, 2 skip
+  const out=new Map(),put=(k,w)=>out.set(k,(out.get(k)||0)+w);
+  if(flag===2)put(x*3,1);
+  else{
+   const both=pair&&!(exact&&x===L-1);
+   for(let v=both?2:1;v<=(both?12:6);v++){
+    const w=both?(6-Math.abs(7-v))/36:1/6;
+    let y=x+v, next=0;
+    if(id===20&&flag===1&&v===12)y=L;
+    if(id===14&&flag===1){if(v===6)y=x+12;else next=1}
+    if(exact&&y>L){put(x*3+next,w);continue}
+    if(y>=L){put(-1,w);continue}
+    if(id===13&&v===6){for(const [s,p] of edges(y*3))put(s,w*p);continue}
+    if(id===12&&v===6||id===18&&y===8)next=2;
+    if(id===17&&y===8)y=14;
+    if(id===19&&y===12)y=7;
+    if(id===24&&y===6)y=jump;
+    put(y>=L?-1:y*3+next,w);
+   }
+  }
+  cache.set(z,out);return out;
+ }
+ function step(a){
+  const b=new Map();let win=0,rest=0;
+  for(const [s,u] of a)for(const [k,w] of edges(s)){
+   const v=u*w;
+   if(k===-1)win+=v;
+   else{b.set(k,(b.get(k)||0)+v);rest+=v}
+  }
+  return [b,win,rest];
+ }
+ let a=new Map([[(id===16?15:0)+Number(id===14||id===20),1]]),b=new Map([[id===16?30:0,1]]);
+ let alive=1,mb=1,mean=0,winA=0,finish=0,turn=0,tail=0;
+ const pmf=[],cdf=[],survival=[];
+ while(turn<60||alive>=1e-16){
+  if(++turn>12000)throw Error('Check the track settings.');
+  mean+=alive;
+  let [next,pa,ra]=step(a);a=next;
+  let hit=pa;
+  if(race){
+   let [other,pb,rb]=step(b);
+   winA+=pa*mb;hit=pa*mb+pb*ra;mb=rb;b=other;
+  }
+  alive=ra*mb;finish+=hit;
+  if(turn<=60){pmf.push(hit);cdf.push(finish===0?0:alive===0?1:Math.min(1-Number.EPSILON,alive>.5?finish:1-alive));survival.push(finish===0?1:Math.min(1-Number.EPSILON,alive));tail=alive}
+ }
+ return {mean,pmf,cdf,survival,finish:Math.abs(finish-1)<1e-11?1:finish,winA:race?winA:null,tail,turn};
+}
+window.compute=compute;
+const get=()=>book[state.id-1],allowed=id=>id<=2||state.open;
+let result,block=0,settings;
+const defaults=d=>({dice:d.dice,L:d.track_length,rule:d.rule,h:d.horizon,jump:9});
+function options(id,lo,hi,n){const el=by(id);el.replaceChildren();for(let i=lo;i<=hi;i++)el.add(new Option(i,i));el.value=String(n)}
+function writeProgress(){
+ by('progress').textContent=state.done.length+' of 24 complete';
+ by('fill').style.width=100*state.done.length/24+'%';
+ by('done').textContent=state.done.includes(state.id)?'✓ Completed':'Mark complete';
+ by('done').setAttribute('aria-pressed',state.done.includes(state.id));
+ by('unlockArea').hidden=by('unlockLink').hidden=state.open;
+ by('prev').disabled=state.id===1;by('next').disabled=state.id===24||!allowed(state.id+1);
+ by('position').textContent='Experiment '+two(state.id)+' of 24';
+ by('catalogNote').textContent=state.open?'All experiments are open.':'The first two are open. Enter the code on page 243 to open the rest.';
+ by('list').replaceChildren();
+ for(const d of book){
+  const el=document.createElement('button');el.disabled=!allowed(d.id);el.dataset.id=d.id;
+  el.setAttribute('aria-current',String(d.id===state.id));
+  for(const s of [two(d.id)+' · '+d.title,'Page '+d.page+' · '+(el.disabled?'Locked':state.done.includes(d.id)?'✓ Complete':'Open')]){
+   const span=document.createElement('span');span.textContent=s;el.append(span)
+  }
+  el.onclick=()=>choose(d.id);by('list').append(el)
+ }
+}
+function choose(id,focus=true){
+ if(!allowed(id)||!book[id-1])return;
+ state.id=id;const d=get();settings={...defaults(d),...state.prefs[id]};
+ by('title').textContent=d.title;
+ by('kicker').textContent='TEST '+two(id)+'   /   PAGE '+d.page;
+ by('ruleText').textContent=d.instructions;
+ by('dice').value=settings.dice;by('dice').disabled=[12,13,14,20].includes(id);
+ by('rule').value=settings.rule;
+ options('gate',({16:11,17:15,18:9,19:13,24:10})[id]||1,40,settings.L);
+ by('jumpWrap').hidden=id!==24;options('jump',7,settings.L-1,Math.min(settings.jump,settings.L-1));
+ options('deadline',1,60,settings.h);
+ by('deadlineName').textContent='Finish by '+d.unit.slice(0,-1);
+ by('catalog').hidden=true;by('browse').setAttribute('aria-expanded','false');
+ by('notice').textContent='';writeProgress();refresh();save();
+ if(focus){by('title').focus();by('title').closest('article').scrollIntoView({block:'start'})}
+}
+function refresh(){
+ const d=get(),i=d.id;
+ const L=+by('gate').value,rule=by('rule').value,dice=by('dice').value,h=+by('deadline').value;
+ const jump=i===24?Math.max(7,Math.min(L-1,+by('jump').value||9)):9;
+ if(i===24&&L!==settings.L)options('jump',7,L-1,jump);
+ settings={L,rule,dice,h,jump};state.prefs[i]=settings;save();
+ const changed=L!==d.track_length||rule!==d.rule||dice!==d.dice||jump!==9;
+ by('custom').hidden=!changed;by('ruleText').textContent=(changed?'Book rule: ':'')+d.instructions;
+ let desc='Your test uses '+dice+' to '+L+'. '+(rule==='exact landing'?'A high roll ends the turn without a move. '+(dice==='2d6'?'Use one die with one square left. ':''):'Reach or pass the gate to win. ');
+ if(i===24)desc+='Jump from 6 to '+jump+'.';
+ if(i===14&&rule==='exact landing')desc+='Even a rejected first six spends the double move.';
+ if(i===12&&rule==='exact landing')desc+='Only a six that moves the pawn earns a rest.';
+ by('custom').textContent=desc;
+ by('kicker').textContent='TEST '+two(i)+'  /  PAGE '+d.page+(changed?'  ·  VARIATION':'');
+ by('track').replaceChildren();
+ const marks={16:[5,10],17:[8,14],18:[8],19:[12,7],24:[6,jump]};
+ for(let j=1;j<=L;j++){let sq=document.createElement('span');sq.textContent=j;sq.className=j===L?'flag':marks[i]?.includes(j)?'special':'';by('track').append(sq)}
+ by('trackNote').textContent=(i===16?'A at 5 · B at 10':i===15?'Both start at 0':'Start at 0')+' · Gate at '+L+(i===24?' · Jump 6 → '+jump:'');
+ result=compute(i,L,dice,rule,jump);
+ const unit=d.unit.slice(0,-1), U=unit[0].toUpperCase()+unit.slice(1);
+ by('numbers').replaceChildren();
+ for(const [label,value] of [['Mean '+d.unit,result.mean.toFixed(2)],['By '+unit+' '+h,chance(result.cdf[h-1])]]){
+  let div=document.createElement('div'),strong=document.createElement('strong');strong.textContent=value;div.append(label,strong);by('numbers').append(div)
+ }
+ by('eventual').textContent='Eventual finish '+chance(result.finish)+(result.winA===null?'':' · A wins '+chance(result.winA));
+ by('unit').textContent=U;
+ by('chartTitle').textContent='Finishing '+d.unit;
+ by('tableIntro').textContent='“On” counts this '+unit+' alone. “By” includes all earlier finishes. “Still in” counts those who have yet to finish.';
+ block=Math.floor((h-1)/12);renderGraph();
+}
+function renderGraph(){
+ if(!result)return;
+ const svg=by('chart'),d=get(),u=d.unit.slice(0,-1);
+ const width=Math.round(svg.getBoundingClientRect().width)||320, start=block*12, end=start+12;
+ const peak=Math.max(...result.pmf),peakAt=result.pmf.indexOf(peak)+1;
+ const chartMax=Math.max(...result.pmf.slice(start,end))||1;
+ const dx=width/12,ht=209,base=173;
+ svg.setAttribute('viewBox','0 0 '+width+' '+ht);svg.setAttribute('height',ht);svg.replaceChildren();
+ function draw(tag,attrs,label){
+  let el=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  if(label!=null)el.textContent=label;svg.append(el);return el;
+ }
+ draw('title',{id:'svgTitle'},'Chance of finishing on each '+u+', '+(start+1)+' through '+end);
+ draw('desc',{id:'svgDesc'},'The tallest bar in this window represents '+chance(Math.max(...result.pmf.slice(start,end)))+'. Exact values follow in the results table.');
+ for(const k of [0,.5,1])draw('line',{x1:0,x2:width,y1:base-126*k,y2:base-126*k,stroke:k?'#cbcbb9':'#242821','stroke-dasharray':k?'4 5':'none'});
+ const tb=by('table');tb.replaceChildren();
+ for(let i=start;i<end;i++){
+  let t=i+1,v=result.pmf[i],h=126*v/chartMax,x=dx*(i-start+.5),sel=t===settings.h;
+  const rect=draw('rect',{x:x-dx*.35,y:base-h,width:dx*.70,height:h,rx:Math.min(h/2,3),fill:sel?'#805811':'#3F6B3A','data-turn':t,'data-p':v});
+  const tip=document.createElementNS(svg.namespaceURI,'title');tip.textContent=u+' '+t+' · '+chance(v);rect.append(tip);
+  if(sel)draw('path',{d:'M'+(x-6)+' 8h12l-6 9z',fill:'#714910'});
+  if(dx>=23||t%2===0)draw('text',{x,y:198,'font-size':18,'text-anchor':'middle','font-weight':sel?'bold':'normal',fill:'#242821'},t);
+  const tr=document.createElement('tr');if(sel)tr.className='selected';
+  for(const z of [t,chance(v),chance(result.cdf[i]),chance(result.survival[i])]){const td=document.createElement('td');td.textContent=z;tr.append(td)}
+  tb.append(tr);
+ }
+ draw('text',{x:0,y:36,'font-size':18,'font-weight':'bold',fill:'#2C4A28'},chance(Math.max(...result.pmf.slice(start,end))));
+ const peakLine='Peak at '+u+' '+peakAt+' ('+chance(peak)+'). ';
+ by('caption').textContent=peakLine+'Showing '+d.unit+' '+(start+1)+'–'+end+'. '+(settings.h>start&&settings.h<=end?'The arrow marks your deadline. ':'')+chance(result.survival[end-1])+' still in after '+end+'.';
+ by('earlier').disabled=!block;by('later').disabled=block===4;
+}
+for(const name of ['rule','gate','dice','deadline','jump'])by(name).onchange=refresh;
+by('later').onclick=()=>{if(block<4){block++;renderGraph()}};
+by('earlier').onclick=()=>{if(block>0){block--;renderGraph()}};
+by('browse').onclick=()=>{const el=by('catalog');el.hidden=!el.hidden;by('browse').setAttribute('aria-expanded',String(!el.hidden));if(!el.hidden)el.scrollIntoView()};
+by('close').onclick=()=>{by('catalog').hidden=true;by('browse').setAttribute('aria-expanded','false');by('browse').focus()};
+by('prev').onclick=()=>choose(state.id-1);by('next').onclick=()=>choose(state.id+1);
+by('restore').onclick=()=>{delete state.prefs[state.id];choose(state.id,false);by('notice').textContent='Book settings restored.'};
+by('done').onclick=()=>{const i=state.id;if(state.done.includes(i))state.done=state.done.filter(j=>j!==i);else state.done.push(i);save();writeProgress();by('notice').textContent='Experiment '+two(i)+(state.done.includes(i)?' marked complete.':' marked incomplete.')};
+by('unlockLink').onclick=()=>{by('code').focus();by('unlockArea').scrollIntoView()};
+by('unlock').onclick=()=>{
+ if(by('code').value!=='8001'){by('msg').textContent='That code did not match. Check page 243 and try again.';by('code').setAttribute('aria-invalid','true');by('code').select();return}
+ state.open=true;by('code').value='';by('msg').textContent='';by('code').removeAttribute('aria-invalid');save();writeProgress();by('notice').textContent='All 24 experiments are open.';by('browse').focus();by('catalog').hidden=false;by('browse').setAttribute('aria-expanded','true');
+};
+by('code').onkeydown=e=>{if(e.key==='Enter')by('unlock').click()};
+by('reset').onclick=()=>{by('confirm').hidden=false;by('cancel').focus()};
+by('cancel').onclick=()=>{by('confirm').hidden=true;by('reset').focus()};
+by('clear').onclick=()=>{state=init();by('confirm').hidden=true;by('showTable').open=false;by('code').value='';by('msg').textContent='';by('code').removeAttribute('aria-invalid');choose(1);by('notice').textContent='Progress cleared. The first two experiments are open.'};
+window.addEventListener('resize',renderGraph);
+choose(state.id,false);
+</script></body></html>
