@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; font-src 'none'; frame-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Orchard Card Lab · GAME Volume 02 · Wren &amp; Reason</title>
+<style>
+:root{--paper:#FBF5E8;--green:#3F6B3A;--leaf:#2C4A28;--gold:#A5762F;--ink:#242821;--butter:#ffdc95;--ivory:#fffef9;--mist:#e8efdf;--line:#cccdb8;--muted:#4c5945;--rust:#872e23;--serif:Georgia,'Times New Roman',serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--paper);color:var(--ink);font:18px/1.45 system-ui,sans-serif;scroll-padding-top:12px;overflow-wrap:anywhere}
+body,p,h1,h2,h3,figure,fieldset{margin:0}
+button,input,select,summary{font:inherit;font-weight:650;color:var(--leaf);border:1.5px solid var(--leaf);background:var(--ivory);border-radius:9px;min-width:52px;min-height:52px;padding:10px 16px;cursor:pointer;line-height:1.3}
+input{cursor:text}
+button:hover:enabled,summary:hover,select:hover{box-shadow:inset 0 0 0 1.5px currentColor}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{color:#505746;background:#ebece2;border-color:#bcbfae;cursor:default}
+.primary{background:var(--leaf);color:var(--ivory)}
+.accent{background:var(--butter);color:var(--ink);border-color:#885d1f}
+:focus-visible{outline:3px solid #174fb5;outline-offset:3px;box-shadow:0 0 0 4px #fff}
+h1,h2,h3,.serif{font-family:var(--serif);line-height:1.08;letter-spacing:-.025em;color:var(--leaf);text-wrap:balance}
+h1{font-size:clamp(2.15rem,5.2vw,4.25rem);color:var(--paper);margin-top:5px}
+h2{font-size:clamp(1.6rem,2.65vw,2.23rem)}
+h3{font-size:1.42rem}
+header{background:var(--leaf);color:var(--paper);border-bottom:4px solid var(--gold)}
+.wrap{width:min(1200px,94%);margin-inline:auto}
+.mast{display:grid;grid-template-columns:1fr 180px minmax(180px,245px);align-items:center;gap:28px;padding:17px 0}
+.brand{color:var(--butter);letter-spacing:.03em;font-weight:650}
+.cards{display:block;width:100%;height:auto}
+#progress{font-weight:650}
+.meter{margin-top:9px;display:grid;grid-template-columns:repeat(24,1fr);gap:2px}
+.meter span{height:15px;background:#f3efdb55;border-radius:2px}
+.meter .done{background:var(--butter)}
+main{padding:21px 0}
+.flex{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.split{justify-content:space-between}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:22px;align-items:start}
+.panel{background:var(--ivory);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 0 #3425160b;padding:clamp(17px,2.1vw,29px)}
+main>*,.flow>*{margin-bottom:19px}
+.flow>*:last-child{margin-bottom:0}
+article{border-top:5px solid var(--green)}
+.results{border-top:5px solid var(--gold)}
+.eyebrow{color:var(--green);font-weight:750;letter-spacing:.055em;text-transform:uppercase}
+.muted{color:var(--muted)}
+#deck{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(77px,24%),1fr))}
+.card{padding:9px 4px 7px;background:#fffbef;border-radius:11px;border:1px solid #cabe9f;box-shadow:0 3px 0 #e7dcc5;text-align:center;line-height:1.3}
+.card svg{display:block;width:100%;max-width:66px;height:auto;margin:0 auto 5px}
+.card b{font-size:1.1rem;color:var(--leaf)}
+.decktext{font-weight:650}
+#ruleText{font-size:1.07rem}
+#bookFacts{padding-bottom:17px;border-bottom:1px solid var(--line)}
+#bookFacts>*+*{margin-top:13px}
+#bookFacts #deckText{margin-top:0}
+details>summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.25rem;line-height:1}
+details[open]>summary::after{content:"−"}
+details[open]>summary{background:var(--mist);margin-bottom:16px}
+#edit label,#access label{font-weight:650;display:block}
+label select,label input{display:block;width:100%;margin-top:6px}
+fieldset{padding:0;border:none}
+legend{font-weight:700;padding:0;margin-bottom:11px}
+.pickers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(103px,44%),1fr));gap:13px}
+#edit select{padding:8px}
+#edit>.flow>*,#extra>*{margin-bottom:14px}
+#extra:empty,#warning:empty,#notice:empty,#storage:empty,#unlockText:empty{display:none}
+#warning,#storage,#unlockText{font-weight:650;color:var(--rust)}
+#notice,#storage,.note,.callout{padding:14px 17px;border-radius:10px;background:#fbefd5}
+#notice,.note{color:var(--leaf);font-weight:600}
+.callout{background:var(--mist);border-left:4px solid var(--green)}
+.callout>*+*{margin-top:8px}
+.actionRow{display:flex;gap:12px;flex-wrap:wrap}
+.actionRow>*{flex:auto}
+.figures{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.figures>div{border-radius:12px;background:var(--mist);color:var(--leaf);padding:15px 17px;font-variant-numeric:tabular-nums;line-height:1.28}
+.figures>div:first-child{background:var(--leaf);color:var(--ivory)}
+.value{display:block;font:700 clamp(1.8rem,3.7vw,2.65rem)/1.2 var(--serif);letter-spacing:-.035em;padding:4px 0}
+#goal{font-size:1.12rem;font-weight:600}
+.chart{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:11px;font-variant-numeric:tabular-nums;line-height:32px}
+.chart>div:last-child{text-align:right}
+.chart svg{width:100%;display:block}
+figcaption{color:var(--muted);padding-top:10px;border-top:1px solid var(--line)}
+figure>*+*{margin-top:9px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);text-align:right;padding:9px 4px}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--leaf)}td:nth-child(2){word-break:normal}
+tfoot{font-weight:700}
+caption{text-align:left;font-weight:650;padding-bottom:5px}
+#pairing{margin-top:22px;border-top:5px solid var(--green)}
+#variantChart:empty{display:none}
+#variantChart h3{margin-top:18px}
+#pairing:empty,#insight:empty{display:none}
+#catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+#catalog button{display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;padding:15px;justify-content:space-between}
+#catalog [aria-current="true"]{background:var(--mist);border:3px solid var(--leaf);padding:13.5px}
+#catalog .small{font-weight:500}
+#access{border-left:5px solid var(--gold)}
+#access>.flex{align-items:end}
+#code{max-width:200px;letter-spacing:.2em}
+.credit{display:flex;align-items:center;gap:13px}.credit img{mix-blend-mode:multiply;flex:none}
+footer{padding:21px 0 32px;border-top:1px solid var(--line)}
+#resetBox{margin-top:16px}
+#confirm{background:var(--rust);color:white;border-color:var(--rust)}
+.live{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.jump{display:none}
+@media(max-width:980px){
+.jump{display:block}
+.mast{grid-template-columns:1fr 130px minmax(155px,21%);gap:16px}
+.grid{grid-template-columns:1fr}.wrap{width:min(760px,94%)}
+#catalog{grid-template-columns:repeat(2,1fr)}
+article .card svg{max-width:58px}
+.bookColumn{display:contents}#pairing{order:3;margin-top:0}
+}
+@media(max-width:640px){
+.mast{grid-template-columns:1fr 85px;gap:13px 7px;padding:17px 0}
+.brand{letter-spacing:0}h1{font-size:clamp(1.72rem,7.5vw,2.25rem)}
+.tracker{grid-column:1/-1;display:flex;gap:12px;align-items:center}
+.meter{flex:1;margin-top:0}.meter span{height:12px}
+#catalog{grid-template-columns:1fr}
+button,summary{padding:9px 11px}
+.wideNav{display:none}
+#toolbar .flex,.bookNav{display:flex;flex:1}
+#toolbar button,.bookNav button{flex:1}
+#toolbar button[hidden]+button{flex:1}
+.figures>div{padding:13px 10px}
+.figures .value{font-size:clamp(1.54rem,7.1vw,2rem)}
+#deck{grid-template-columns:repeat(auto-fit,minmax(73px,1fr))}
+.chart{gap:8px}
+#access label{flex:1}
+#access button{flex:auto}
+th,td{padding:9px 2px}
+}
+@media(max-width:370px){
+.cards{display:none}.mast{grid-template-columns:1fr}
+#access>.flex{display:grid}#code{max-width:100%}
+.figures{grid-template-columns:1fr}
+}
+@media(forced-colors:active){.chart svg rect:nth-of-type(even){fill:CanvasText}.chart svg rect:nth-of-type(odd){fill:Canvas}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="apple" viewBox="0 0 80 80">
+<path fill="#ac3d2d" d="M40 21C17 7-2 35 18 66Q26 78 39 72C75 85 86 4 40 21"/>
+<path fill="#d7563d" d="M40 21C12 8 3 46 23 68Q37 72 43 54Q48 37 40 21"/>
+<path fill="#fff2c6" d="M20 38Q19 30 25 27T27 32Q24 34 23 38T20 38"/>
+<path d="M40 23Q39 16 46 6" stroke="#6c4324" stroke-width="4" stroke-linecap="round" fill="none"/>
+<path d="M39 16Q23 20 19 3Q37 1 39 16" fill="#427342"/>
+</symbol>
+<symbol id="pear" viewBox="0 0 80 80">
+<path fill="#869039" d="M38 12Q47 10 51 28C56 48 68 44 64 61C59 80 18 80 15 59C12 44 25 41 29 23Q31 13 38 12"/>
+<path fill="#d4b749" d="M38 12C47 11 46 23 47 30C48 41 63 57 42 69C19 80 6 54 23 38Q28 31 29 22Q31 12 38 12"/>
+<path fill="none" stroke="#72471c" stroke-width="4" stroke-linecap="round" d="M39 15L35 5"/>
+<path fill="#437743" d="M40 10Q48 0 60 6Q52 16 40 10"/>
+<path fill="#fff9d8" d="M23 53Q19 50 28 42Q33 42 28 48Z"/>
+<g fill="#8c6227"><circle cx="37" cy="49" r="1.4"/><circle cx="41" cy="58" r="1.4"/><circle cx="33" cy="56" r="1.2"/></g>
+</symbol>
+<symbol id="plum" viewBox="0 0 80 80">
+<path d="M39 19C-3 15 7 71 38 74C66 72 83 13 39 19" fill="#56345d"/>
+<path d="M39 19C10 13 5 49 26 66C46 80 57 33 39 19" fill="#85628c"/>
+<path d="M40 22Q45 16 42 5" stroke="#72471c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M44 16Q45 1 65 5Q60 20 44 16" fill="#457745"/>
+<ellipse cx="25" cy="34" rx="4" ry="8" fill="#e9cfe1" transform="rotate(25 25 34)"/>
+</symbol>
+<symbol id="grape" viewBox="0 0 80 80">
+<path d="M40 26Q36 12 45 5" fill="none" stroke="#6d4421" stroke-width="4"/>
+<path d="M40 19Q22 26 13 6Q36 1 40 19M40 19Q45 5 65 12Q56 25 40 19" fill="#44773e"/>
+<g fill="#503565" stroke="#fffbef" stroke-width="1.5"><circle cx="40" cy="63" r="11"/><circle cx="50" cy="47" r="12"/><circle cx="30" cy="47" r="12"/><circle cx="60" cy="29" r="12"/><circle cx="20" cy="29" r="12"/><circle cx="40" cy="29" r="12"/></g>
+<g fill="#bca3ca"><circle cx="17" cy="25" r="3"/><circle cx="36" cy="25" r="3"/><circle cx="56" cy="25" r="3"/></g>
+</symbol>
+<symbol id="blank" viewBox="0 0 80 80"><rect x="17" y="7" width="46" height="66" rx="6" fill="#fff" stroke="#8c856e" stroke-width="2.5" stroke-dasharray="5 4"/></symbol>
+<g id="face"><rect width="73" height="101" rx="8" fill="#fffaf0" stroke="#ad8d56" stroke-width="2"/><rect x="6" y="6" width="61" height="89" rx="5" fill="none" stroke="#ceb579" stroke-width="1.5"/><path fill="#ad8d56" d="M33 15l4-4 4 4-4 4ZM33 86l4-4 4 4-4 4Z"/></g>
+</defs></svg>
+<header><div class="wrap mast">
+<div><div class="brand">Wren &amp; Reason · GAME 02</div><h1>Orchard Card Lab</h1></div>
+<svg class="cards" viewBox="0 0 205 135" aria-hidden="true">
+<g transform="translate(12 34) rotate(-15)"><use href="#face"/><use href="#pear" x="7" y="20" width="60" height="60"/></g>
+<g transform="translate(124 15) rotate(15)"><use href="#face"/><use href="#plum" x="7" y="20" width="60" height="60"/></g>
+<g transform="translate(65 5)"><use href="#face"/><use href="#apple" x="7" y="21" width="60" height="60"/></g>
+</svg>
+<div class="tracker"><div id="progress"></div><div aria-hidden="true" class="meter" id="meter"></div></div>
+</div></header>
+<main class="wrap">
+<nav id="toolbar" class="flex split" aria-label="Lab navigation">
+<div class="flex"><button id="browse" aria-expanded="false" aria-controls="shelf">Experiments</button><button id="accessBtn" class="accent" aria-expanded="false" aria-controls="access">Book code</button></div>
+<div class="wideNav"><button data-back>← Previous</button> <button data-next>Next →</button></div>
+</nav>
+<div id="storage" role="status"></div>
+<div id="notice" role="status"></div>
+<section class="panel flow" id="access" aria-labelledby="unlockTitle" hidden>
+<h2 id="unlockTitle">Open all 24 experiments</h2>
+<p>Find the four-digit code on the Bonus Online Card Lab page of your GAME Volume 02 book. See page 243.</p>
+<div class="flex"><label>Book code<input id="code" autocomplete="off" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" aria-describedby="unlockText"></label><button class="primary" id="unlock">Unlock all</button></div>
+<p id="unlockText" role="status"></p>
+</section>
+<section id="shelf" class="panel flow" aria-labelledby="shelfTitle" hidden>
+<div class="flex split"><h2 id="shelfTitle">All experiments</h2><button id="closeShelf">Close list</button></div>
+<p id="available"></p><div id="catalog"></div>
+</section>
+<div class="grid">
+<div class="bookColumn"><article class="panel flow" aria-labelledby="title">
+<div class="flex split"><span class="eyebrow" id="number"></span><strong class="muted" id="page"></strong></div>
+<h2 id="title" tabindex="-1"></h2>
+<section id="bookFacts" aria-label="Original book setup">
+<div id="deck" aria-hidden="true"></div>
+<p id="deckText" class="live"></p>
+<p id="ruleText"></p>
+<p id="targetText"></p>
+</section>
+<details id="edit"><summary>Try a different deck or rule</summary><div class="flow">
+<p>The book setup stays above. Choose 2 to 16 cards here and the results will update. Use zero to leave a fruit out.</p>
+<label>Rule<select id="mode"></select></label>
+<fieldset><legend>Starting deck</legend><div id="counts" class="pickers"></div></fieldset>
+<div id="extra"></div>
+<p id="warning" role="alert"></p>
+<div class="actionRow"><button id="restore">Use book setup</button><button class="primary" id="see">See results ↓</button></div>
+</div></details>
+<div id="completion" class="actionRow"><button id="jump" class="jump">Results ↓</button><button id="done" class="primary" aria-pressed="false">Mark complete</button></div>
+</article>
+<div id="pairing" class="panel flow"></div></div>
+<section class="panel results flow" aria-labelledby="answerTitle">
+<div id="answerTitle" role="heading" aria-level="2" tabindex="-1" class="eyebrow">Book results</div>
+<p id="goal"></p>
+<div id="resultBody" class="flow">
+<div class="figures">
+<div><b>Probability</b><strong class="value" id="chance"></strong><span id="chanceExact"></span></div>
+<div><b>Mean draws</b><strong class="value" id="mean"></strong><span id="meanExact"></span></div></div>
+<div id="insight" class="callout"></div>
+<figure>
+<div class="flex split"><h3>When does play end?</h3></div>
+<div class="chart" id="distribution"></div>
+<figcaption id="caption"></figcaption>
+</figure>
+<details id="rows"><summary>Exact draw probabilities</summary><table>
+<caption>Draw count at the end of play</caption>
+<thead><tr><th scope="col">Draws</th><th scope="col">Exact</th><th scope="col">Chance</th></tr></thead>
+<tbody id="probabilities"></tbody>
+<tfoot><tr><th scope="row">Total</th><td>1</td><td>100%</td></tr></tfoot>
+</table><p class="muted">Percentages are rounded separately. The exact fractions add up to one.</p></details>
+<div id="variantChart" class="flow"></div>
+<details id="method"><summary>How the book gets there</summary><div id="work" class="flow"></div></details>
+</div>
+</section>
+</div>
+<div class="actionRow bookNav"><button data-back>← Previous</button><button data-next>Next →</button></div>
+<div id="announcement" class="live" aria-live="polite" aria-atomic="true"></div>
+</main>
+<footer class="wrap">
+<div class="flex split"><div class="credit"><img alt="" width="44" height="68" src="data:image/png;base64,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"><div><b>The Last Card in the Orchard</b><p>Eunju Song · Wren &amp; Reason</p></div></div><button id="reset">Reset lab</button></div>
+<div id="resetBox" class="panel flow" hidden><p>Clear the book code, saved decks and completed experiments on this device?</p>
+<div class="flex"><button id="cancel">Keep my work</button><button id="confirm">Clear and reset</button></div></div>
+</footer>
+<script>
+'use strict';
+const BOOK=[{"id":1,"title":"One Apple in Six — Draw Until It Comes (with replacement)","page":23,"deck":"1 apple, 3 pears, 2 plums","counts":[1,3,2,0],"track_length":null,"rule":"Draw one card at a time. If it is a pear or a plum, put it back and shuffle. Stop at the first apple, even if it takes more than three draws.","target":"An apple by draw 3","formula":"1 - (5/6)^3 = 91/216","explanation":"The chance of a miss is 5/6 each time. Multiply three miss chances, then subtract from one. The last row covers every finish after draw 8.","mean_work":"One draw is certain. A miss puts you back at the start, so the mean equals one plus 5/6 of itself. The full wait averages six draws.","exact_probability":"91/216","expected_draws":"6","expected_turns":"6","table":[{"draw":"1","probability":"1/6"},{"draw":"2","probability":"5/36"},{"draw":"3","probability":"25/216"},{"draw":"4","probability":"125/1296"},{"draw":"5","probability":"625/7776"},{"draw":"6","probability":"3125/46656"},{"draw":"7","probability":"15625/279936"},{"draw":"8","probability":"78125/1679616"},{"draw":"9+","probability":"390625/1679616"}],"extra":{}},{"id":2,"title":"One Apple in Six — Set It Aside (without replacement)","page":28,"deck":"1 apple, 3 pears, 2 plums","counts":[1,3,2,0],"track_length":null,"rule":"Draw until you find the apple. Set each miss aside. Keep the apple in view when you stop so you can count its place in the deal.","target":"An apple in the first three cards","formula":"3 / 6 = 1/2","explanation":"Lay out six spaces for the shuffled cards. Any one could hold the apple. Three spaces meet the deadline, and each is just as likely as the others.","mean_work":"Pair position 1 with 6, 2 with 5, and 3 with 4. Each pair averages 3.50, so the mean of all six positions does too.","exact_probability":"1/2","expected_draws":"7/2","expected_turns":"7/2","table":[{"draw":"1","probability":"1/6"},{"draw":"2","probability":"1/6"},{"draw":"3","probability":"1/6"},{"draw":"4","probability":"1/6"},{"draw":"5","probability":"1/6"},{"draw":"6","probability":"1/6"}],"extra":{}},{"id":3,"title":"The Last Apple in a Deck of Twelve (4 apples, 4 pears, 4 plums)","page":33,"deck":"4 apples, 4 pears, 4 plums","counts":[4,4,4,0],"track_length":null,"rule":"Deal face up without putting cards back. Count only the apples toward your goal. Stop when the fourth apple hits the table.","target":"All four apples by draw 10","formula":"C(10,4) / C(12,4) = 14/33","explanation":"Pick four places for the apples among twelve slots. Of the 495 possible sets, 210 fit inside the first ten. The order of the other fruits makes no difference.","mean_work":"Four apples divide eight other cards into five gaps. The last gap averages 8/5 cards. Subtract that from twelve to find the mean finish.","exact_probability":"14/33","expected_draws":"52/5","expected_turns":"52/5","table":[{"draw":"4","probability":"1/495"},{"draw":"5","probability":"4/495"},{"draw":"6","probability":"2/99"},{"draw":"7","probability":"4/99"},{"draw":"8","probability":"7/99"},{"draw":"9","probability":"56/495"},{"draw":"10","probability":"28/165"},{"draw":"11","probability":"8/33"},{"draw":"12","probability":"1/3"}],"extra":{}},{"id":4,"title":"The Last Pear or the Last Apple — Which Comes Later?","page":38,"deck":"3 apples, 2 pears, 3 plums","counts":[3,2,3,0],"track_length":null,"rule":"Set each card aside. Stop once every apple and every pear is out. Record which of those two fruits came out last. Plums count toward the wait.","target":"The last pear comes after the last apple","formula":"2 / (3 + 2) = 2/5","explanation":"Cover the plums with your hand. The last of the five visible cards decides the race. Two of the five cards that could fill that slot are pears.","mean_work":"The five cards in the race leave six gaps for three plums. Half a plum card on average follows the finish, so the mean is 8 minus 0.50.","exact_probability":"2/5","expected_draws":"15/2","expected_turns":"15/2","table":[{"draw":"5","probability":"1/56"},{"draw":"6","probability":"5/56"},{"draw":"7","probability":"15/56"},{"draw":"8","probability":"5/8"}],"extra":{}},{"id":5,"title":"Put It Back or Set It Aside? Same Deck, Two Rules","page":43,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Stop on the first apple. First, set every miss aside. Start over with all eight cards. This time, put each miss back and shuffle. The draw table shows the first rule.","target":"At least one apple by draw 3","formula":"1 - C(6,3) / C(8,3) = 9/14","explanation":"Setting misses aside leaves 20 all-miss hands out of 56. Putting them back gives a different miss chance, (3/4)^3. The chance of an apple by draw 3 is then 37/64.","mean_work":"Set aside the misses and the gap before the first apple averages two cards. Add the apple for three draws. With a fresh 1/4 chance each time, the mean is four.","exact_probability":"9/14","expected_draws":"3","expected_turns":"3","table":[{"draw":"1","probability":"1/4"},{"draw":"2","probability":"3/14"},{"draw":"3","probability":"5/28"},{"draw":"4","probability":"1/7"},{"draw":"5","probability":"3/28"},{"draw":"6","probability":"1/14"},{"draw":"7","probability":"1/28"}],"extra":{},"secondary":{"exact_probability":"37/64","expected_draws":"4","expected_turns":"4","table":[{"draw":"1","probability":"1/4"},{"draw":"2","probability":"3/16"},{"draw":"3","probability":"9/64"},{"draw":"4","probability":"27/256"},{"draw":"5","probability":"81/1024"},{"draw":"6","probability":"243/4096"},{"draw":"7","probability":"729/16384"},{"draw":"8","probability":"2187/65536"},{"draw":"9+","probability":"6561/65536"}],"extra":{},"rule":"Return every miss and shuffle before drawing again. Stop at the first apple."}},{"id":6,"title":"Drawing Until One Fruit Repeats","page":48,"deck":"3 apples, 2 pears, 2 plums, 1 grape","counts":[3,2,2,1],"track_length":null,"rule":"Keep every card in your hand. Stop as soon as a fruit appears for the second time. The two cards can be far apart.","target":"A repeat by draw 3","formula":"1 - (12 + 6 + 6 + 4) / 56 = 1/2","explanation":"There are four ways to leave out one fruit. Multiply the counts for the other three in each case. Together they give 28 hands with no repeat among 56 three-card hands.","mean_work":"Two draws are certain. Add 23/28 for reaching a third draw, 1/2 for reaching a fourth and 6/35 for reaching a fifth. No hand needs a sixth.","exact_probability":"1/2","expected_draws":"489/140","expected_turns":"489/140","table":[{"draw":"2","probability":"5/28"},{"draw":"3","probability":"9/28"},{"draw":"4","probability":"23/70"},{"draw":"5","probability":"6/35"}],"extra":{}},{"id":7,"title":"Drawing Until You Hold Three Apples","page":53,"deck":"4 apples, 3 pears, 3 plums","counts":[4,3,3,0],"track_length":null,"rule":"Draw one card at a time and keep it. Stop on your third apple. Leave any remaining apple in the stack.","target":"Three or more apples in the first six","formula":"(4 x 20 + 15) / C(10,6) = 19/42","explanation":"Exactly three apples give four choices for the missing apple and twenty for the other three cards. All four apples give fifteen choices for the two remaining cards.","mean_work":"Four apples make five gaps for six other cards. Before the third apple lie three gaps. Count the three apples and add 3 times 6/5.","exact_probability":"19/42","expected_draws":"33/5","expected_turns":"33/5","table":[{"draw":"3","probability":"1/30"},{"draw":"4","probability":"3/35"},{"draw":"5","probability":"1/7"},{"draw":"6","probability":"4/21"},{"draw":"7","probability":"3/14"},{"draw":"8","probability":"1/5"},{"draw":"9","probability":"2/15"}],"extra":{}},{"id":8,"title":"Two Cards Shown: Does the Next Draw Change?","page":58,"deck":"3 apples, 3 pears, 3 plums","counts":[3,3,3,0],"track_length":null,"rule":"Set one pear and one plum face up. Shuffle the seven remaining cards. Draw just one. The two shown cards are part of setup.","target":"An apple on the next draw","formula":"3 / (9 - 2) = 3/7","explanation":"Cross the two shown cards off your inventory. The pool shrinks from nine to seven, but all three apples are still in it. Each remaining card has the same chance to come up.","mean_work":"The reveal takes place before the clock starts. Whether you find an apple or miss it, the trial lasts one new draw.","exact_probability":"3/7","expected_draws":"1","expected_turns":"1","table":[{"draw":"1","probability":"1"}],"extra":{}},{"id":9,"title":"The Face-Down Pile Grows — How Many Cards Stay Hidden?","page":63,"deck":"2 apples, 3 pears, 2 plums","counts":[2,3,2,0],"track_length":null,"rule":"Check each draw, then lay it face down in a used pile. Stop on the first apple. Count the cards still hidden in the untouched stack, leaving the used pile out.","target":"At least four cards remain undrawn","formula":"1 - C(5,3) / C(7,3) = 5/7","explanation":"To leave four cards untouched, find an apple in the first three. Just ten of the thirty-five opening hands of three contain nothing but pears and plums.","mean_work":"The gap before the first apple averages 5/3 cards. Add one for the apple. The mean hidden count is seven minus that wait, or 13/3 cards.","exact_probability":"5/7","expected_draws":"8/3","expected_turns":"8/3","table":[{"draw":"1","probability":"2/7"},{"draw":"2","probability":"5/21"},{"draw":"3","probability":"4/21"},{"draw":"4","probability":"1/7"},{"draw":"5","probability":"2/21"},{"draw":"6","probability":"1/21"}],"extra":{"mean_undrawn":"13/3"}},{"id":10,"title":"Stop at the First Pair","page":68,"deck":"3 apples, 3 pears, 2 plums","counts":[3,3,2,0],"track_length":null,"rule":"Deal one card per turn in rows of two. Compare only the cards in a completed row. Stop if they match. Otherwise set the row aside. End after four rows either way.","target":"At least one matching row","formula":"4 x 1/4 - 6 x 1/14 + 4 x 3/140 = 23/35","explanation":"Any one row matches with chance 1/4. Two specified rows both match with chance 1/14, and three with 3/140. Add the four single chances, subtract the six overlaps, then add back the four triples.","mean_work":"Count two draws per row reached. The four chances of reaching a row are 1, 3/4, 4/7 and 31/70. The final row includes games with no match.","exact_probability":"23/35","expected_draws":"387/70","expected_turns":"387/70","table":[{"draw":"2","probability":"1/4"},{"draw":"4","probability":"5/28"},{"draw":"6","probability":"9/70"},{"draw":"8","probability":"31/70"}],"extra":{"no_pair_chance":"12/35"}},{"id":11,"title":"The Last Card Left — Which Fruit Is It?","page":73,"deck":"4 apples, 2 pears, 1 plum","counts":[4,2,1,0],"track_length":null,"rule":"Deal six cards face up without putting any back. Leave one down. Name the fruit you expect to find, then peek at the last card without counting it as a draw.","target":"A pear in the last slot","formula":"2 / 7","explanation":"Each card is equally likely to land in the last slot. Before the deal, the chances are 2/7 for a pear, 4/7 for an apple and 1/7 for a plum.","mean_work":"Leave one of seven cards on the table. That fixes the length at six draws, even if you can identify the last fruit sooner.","exact_probability":"2/7","expected_draws":"6","expected_turns":"6","table":[{"draw":"6","probability":"1"}],"extra":{"apple_last":"4/7","plum_last":"1/7"}},{"id":12,"title":"Two of Each Fruit in a Small Deck of Eight","page":78,"deck":"2 apples, 2 pears, 2 plums, 2 grapes","counts":[2,2,2,2],"track_length":null,"rule":"Take a four-card hand without putting any cards back. Sort the hand by fruit. Even if two cards match early, finish the hand.","target":"One card of each fruit","formula":"(2 x 2 x 2 x 2) / C(8,4) = 8/35","explanation":"Choose one of two cards for each of the four fruits. That gives sixteen complete sets. All seventy groups of four cards are equally likely.","mean_work":"The size of the hand fixes the draw count at four. A hand with two pairs and a hand with four different fruits cost exactly the same number of turns.","exact_probability":"8/35","expected_draws":"4","expected_turns":"4","table":[{"draw":"4","probability":"1"}],"extra":{"mean_distinct":"22/7","distinct_2":"3/35","distinct_3":"24/35","distinct_4":"8/35"}},{"id":13,"title":"The Orchard Row: Draw Two at a Time","page":83,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Take two cards together each turn. Set the row aside. Stop at the first row with an apple. Count both cards, even if the left one is an apple.","target":"An apple within two turns","formula":"1 - C(6,4) / C(8,4) = 11/14","explanation":"Two turns use four cards. Fifteen of the seventy possible four-card groups have no apple. Subtract those misses to get the chance of finding one.","mean_work":"The chances of reaching turns 1 through 4 are 1, 15/28, 3/14 and 1/28. Their sum is 25/14 turns. Double it for cards drawn.","exact_probability":"11/14","expected_draws":"25/7","expected_turns":"25/14","table":[{"draw":"2","probability":"13/28"},{"draw":"4","probability":"9/28"},{"draw":"6","probability":"5/28"},{"draw":"8","probability":"1/28"}],"extra":{}},{"id":14,"title":"Draw Until One Fruit Is Gone","page":88,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Turn over one card at a time. Keep a separate pile for each fruit. Stop as soon as every card of any one fruit is on the table.","target":"A fruit runs out by draw 4","formula":"(15 + 5 + 5) / 70 = 5/14","explanation":"Both apples fit into fifteen hands of four. All three pears fit into five, and all three plums fit into five. No four-card hand can exhaust two fruits.","mean_work":"Two draws are certain. The chances of needing draws 3 through 6 are 27/28, 6/7, 9/14 and 9/28. Add those chances to two.","exact_probability":"5/14","expected_draws":"67/14","expected_turns":"67/14","table":[{"draw":"2","probability":"1/28"},{"draw":"3","probability":"3/28"},{"draw":"4","probability":"3/14"},{"draw":"5","probability":"9/28"},{"draw":"6","probability":"9/28"}],"extra":{}},{"id":15,"title":"The Missing Card — One Card Removed Without Looking","page":93,"deck":"1 apple, 3 pears, 2 plums","counts":[1,3,2,0],"track_length":null,"rule":"Slip one random card under a napkin without looking. Draw from the other five, setting misses aside. Stop on the apple or when the stack runs out.","target":"The apple turns up before or on draw 5","formula":"1 - 1/6 = 5/6","explanation":"Only one hiding place keeps the apple out of play. The last row includes both an apple in fifth place and an apple under the napkin.","mean_work":"When the apple is in play, its mean position is three. When it is missing, you take all five draws. Weight those waits by 5/6 and 1/6.","exact_probability":"5/6","expected_draws":"10/3","expected_turns":"10/3","table":[{"draw":"1","probability":"1/6"},{"draw":"2","probability":"1/6"},{"draw":"3","probability":"1/6"},{"draw":"4","probability":"1/6"},{"draw":"5","probability":"1/3"}],"extra":{}},{"id":16,"title":"Put Back Only When You Match","page":98,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Match an apple twice. Put the first apple back and shuffle. Set pears and plums aside. Stop on the second apple, even if it is the same physical card.","target":"An apple twice by draw 4","formula":"(1/4)(9/14) + (3/14)(11/21) + (5/28)(1/3)","explanation":"The first apple must arrive on draw 1, 2 or 3. For each arrival, multiply its chance by the chance of another apple in the time left. Add the three products.","mean_work":"The first hit takes three draws on average. After its return, six cards remain on average, including two apples. The next wait averages (6 + 1) / 3 draws.","exact_probability":"391/1176","expected_draws":"16/3","expected_turns":"16/3","table":[{"draw":"2","probability":"1/16"},{"draw":"3","probability":"45/392"},{"draw":"4","probability":"365/2352"},{"draw":"5","probability":"533/2940"},{"draw":"6","probability":"743/3920"},{"draw":"7","probability":"341/1960"},{"draw":"8","probability":"481/3920"}],"extra":{}},{"id":17,"title":"The Three-Apple Basket: Stop or Draw?","page":103,"deck":"5 apples, 4 pears","counts":[5,4,0,0],"track_length":null,"rule":"Move three apples to your basket. Set aside two pears face up. Stop for 3 points or draw once from the remaining cards for 6 points on an apple or 0 otherwise.","target":"An apple if you take the risk","formula":"(5 - 3) / (9 - 3 - 2) = 1/2","explanation":"Two apples remain among four cards. The draw averages 6 times 1/2, or 3 points. With just one pear shown, 2/5 favors stopping. With three shown, 2/3 favors drawing.","mean_work":"The table measures the draw option. Taking the offer costs exactly one draw. Banking the three points ends the game with zero new draws.","exact_probability":"1/2","expected_draws":"1","expected_turns":"1","table":[{"draw":"1","probability":"1"}],"extra":{"mean_draw_points":"3","stop_points":"3"}},{"id":18,"title":"The Odds After an Unlucky First Draw","page":108,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Set aside a pear as the opening miss. Keep drawing until you get an apple, setting each miss aside. Count only the cards drawn after that pear.","target":"An apple in the next two draws","formula":"1 - C(5,2) / C(7,2) = 11/21","explanation":"After a pear leaves, five of seven cards can still miss. Ten of the twenty-one pairs are two misses. The other eleven have at least one apple.","mean_work":"Five misses share three gaps around the two apples. Count the opening gap of 5/3 cards on average, then add one for the first apple.","exact_probability":"11/21","expected_draws":"8/3","expected_turns":"8/3","table":[{"draw":"1","probability":"2/7"},{"draw":"2","probability":"5/21"},{"draw":"3","probability":"4/21"},{"draw":"4","probability":"1/7"},{"draw":"5","probability":"2/21"},{"draw":"6","probability":"1/21"}],"extra":{}},{"id":19,"title":"The Last Card Is in Hand — Expected Cards Seen","page":113,"deck":"3 apples, 3 pears, 2 plums","counts":[3,3,2,0],"track_length":null,"rule":"Keep the cards you draw. Stop as soon as your hand contains all three fruits. Count every card you have seen, including duplicates.","target":"All three fruits in hand by draw 4","formula":"1 - (5 + 5 + 15) / 70 = 9/14","explanation":"Among seventy hands of four, five lack apples, five lack pears and fifteen lack plums. These groups cannot overlap because no fruit has four copies.","mean_work":"Three draws are certain. Add the chances of needing draws 4 through 7, which are 19/28, 5/14, 1/7 and 1/28.","exact_probability":"9/14","expected_draws":"59/14","expected_turns":"59/14","table":[{"draw":"3","probability":"9/28"},{"draw":"4","probability":"9/28"},{"draw":"5","probability":"3/14"},{"draw":"6","probability":"3/28"},{"draw":"7","probability":"1/28"}],"extra":{}},{"id":20,"title":"A Public Table of Five Cards","page":118,"deck":"4 apples, 3 pears, 3 plums","counts":[4,3,3,0],"track_length":null,"rule":"Show one apple, two pears and two plums. For the table, set all five aside and draw once. Compare that chance with putting all five back and shuffling before the draw.","target":"An apple after setting the five aside","formula":"(4 - 1) / (10 - 5) = 3/5","explanation":"Three of the five unseen cards are apples. Reshuffling gives 4/10. Two shown apples would tie the choices. With three or four shown, putting the cards back wins on average.","mean_work":"The five public cards are setup. Either choice ends after a single draw. The difference lies entirely in which cards can appear.","exact_probability":"3/5","expected_draws":"1","expected_turns":"1","table":[{"draw":"1","probability":"1"}],"extra":{"reshuffle_chance":"2/5"}},{"id":21,"title":"The Split Deck: Fruit Cards and Blank Cards","page":123,"deck":"2 apples, 2 pears, 1 plum, 3 blanks","counts":[2,2,1,0,3],"track_length":null,"rule":"Mix five fruit cards with three blanks. Keep every draw. Stop at the second blank. Track the draw number, counting blanks as well as fruit.","target":"Two or more blanks in the first four","formula":"(3 x 10 + 5) / C(8,4) = 1/2","explanation":"For exactly two blanks, choose two of three blanks and two of five fruit cards. For three blanks, choose just one fruit card. That gives 35 hands out of 70.","mean_work":"Three blanks make four gaps for five fruit cards. The second blank follows two gaps. Its mean position is 2 plus twice 5/4.","exact_probability":"1/2","expected_draws":"9/2","expected_turns":"9/2","table":[{"draw":"2","probability":"3/28"},{"draw":"3","probability":"5/28"},{"draw":"4","probability":"3/14"},{"draw":"5","probability":"3/14"},{"draw":"6","probability":"5/28"},{"draw":"7","probability":"3/28"}],"extra":{}},{"id":22,"title":"Drawing Until the Last Card of the Deck","page":128,"deck":"4 apples, 3 pears, 2 plums","counts":[4,3,2,0],"track_length":null,"rule":"Deal every card face up, one at a time. Leave the last two side by side. Compare only those two cards to see whether they show the same fruit.","target":"A match on the last two cards","formula":"(6 + 3 + 1) / C(9,2) = 5/18","explanation":"The last two positions can hold any of thirty-six pairs. Four apples supply six matching pairs, three pears supply three, and two plums supply one.","mean_work":"Every game reaches the ninth card. The final comparison uses cards already on the table and adds no extra turn.","exact_probability":"5/18","expected_draws":"9","expected_turns":"9","table":[{"draw":"9","probability":"1"}],"extra":{}},{"id":23,"title":"The Orchard Game: A Point for Every New Fruit","page":133,"deck":"3 apples, 2 pears, 2 plums, 1 grape","counts":[3,2,2,1],"track_length":null,"rule":"Draw four cards without putting any back. Earn a point the first time each fruit appears. Finish the full hand, even after you earn three points.","target":"At least three points","formula":"1 - (5 + 5 + 1 + 1) / 70 = 29/35","explanation":"No single fruit can fill four slots. Hands with just two fruits come in four groups. Apple and pear give five, apple and plum give five, apple and grape give one, and pear and plum give one.","mean_work":"The deal always takes four draws. For mean points, add each fruit’s chance of appearing. Those chances are 13/14, 11/14, 11/14 and 1/2. They total three.","exact_probability":"29/35","expected_draws":"4","expected_turns":"4","table":[{"draw":"4","probability":"1"}],"extra":{"mean_distinct":"3","distinct_3":"23/35","distinct_2":"6/35","distinct_4":"6/35"}},{"id":24,"title":"Design Your Own Orchard Rule","page":138,"deck":"2 apples, 3 pears, 3 plums","counts":[2,3,3,0],"track_length":null,"rule":"Try this rule before writing yours. Set each draw aside. An apple wins immediately. A second pear ends the game in a loss. A plum costs a turn but does nothing else.","target":"An apple arrives before the second pear","formula":"1 - (3/5)(2/4) = 7/10","explanation":"Ignore plums to decide the winner. A loss requires the first two cards in the apple and pear sequence to be pears. Multiply their chances and subtract from one.","mean_work":"Count plums again for time. After the first draw, the chances of needing draws 2 through 5 are 3/4, 3/7, 5/28 and 3/70. Add these to one.","exact_probability":"7/10","expected_draws":"12/5","expected_turns":"12/5","table":[{"draw":"1","probability":"1/4"},{"draw":"2","probability":"9/28"},{"draw":"3","probability":"1/4"},{"draw":"4","probability":"19/140"},{"draw":"5","probability":"3/70"}],"extra":{}}];
+function gcd(a,b){while(b){let c=a%b;a=b;b=c}return a<0n?-a:a}
+class Q{
+  constructor(n=0,d=1){
+    n=BigInt(n);d=BigInt(d);
+    if(d===0n)throw Error('Invalid ratio');
+    let k=gcd(n,d);this.n=n/k;this.d=d/k
+  }
+  add(x){return new Q(this.n*x.d+x.n*this.d,this.d*x.d)}
+  times(n,d=1){return new Q(this.n*BigInt(n),this.d*BigInt(d))}
+  test(x){const d=this.n*x.d-x.n*this.d;return d>0n?1:d<0n?-1:0}
+  toString(){return this.d===1n?String(this.n):this.n+'/'+this.d}
+  asNum(){return Number(this.n)/Number(this.d)}
+  dec(mult=1){
+    const a=this.n*100n*BigInt(mult),b=this.d;
+    const r=a/b+(2n*(a%b)>=b?1n:0n);
+    return (r/100n)+'.'+String(r%100n).padStart(2,'0')
+  }
+  pct(){const x=this.dec(100);if(x==='0.00'&&this.n>0n)return '<0.01%';if(x==='100.00'&&this.n<this.d)return '>99.99%';return x+'%'}
+}
+const zero=new Q(),one=new Q(1),sum=xs=>xs.reduce((a,b)=>a+b,0);
+const baseReveal=(id)=>id===8?[0,1,1,0]:id===17?[3,2,0,0]:id===18?[0,1,0,0]:id===20?[1,2,2,0]:[0,0,0,0];
+const need=(v,msg)=>{if(!v)throw new RangeError(msg)};
+function validate(id,c,r){
+  const n=sum(c),[a,p,l,g,b=0]=c;
+  need(c.length>=4 && c.length<=5 && c.every(k=>Number.isInteger(k)&&k>=0&&k<=8),'Choose 0 to 8 cards of each kind.');
+  need(n>=2 && n<=16,'Use 2 to 16 cards in all.');
+  need(!b || id===21,'Remove the blanks for this rule.');
+  if([1,2,3,4,5,7,8,9,13,15,16,17,18,20,24].includes(id))need(a>=1,'Include an apple for this rule.');
+  if([4,24].includes(id))need(p>=1,'Include at least one pear.');
+  if(id===6)need(c.some(x=>x>=2),'Add another card of one kind so a repeat is possible.');
+  if(id===7)need(a>=3,'Use at least three apples.');
+  if([8,17,18,20].includes(id)){
+    need(r.every((k,i)=>Number.isInteger(k)&&k>=0&&k<=c[i]),'Include every card shown or held in the starting deck.');
+    need(n>sum(r),'Leave at least one card to draw.');
+  }
+  if([10,13].includes(id))need(n%2===0,'Paired draws need an even number of cards.');
+  if([12,23].includes(id))need(n>=4,'This rule calls for a hand of four cards.');
+  if(id===20)need(sum(r)===5,'Choose exactly five cards to show.');
+  if(id===21)need(b>=2,'Include at least two blanks.');
+  if(id===24)need(p>=2,'Use at least two pears for the losing condition.');
+}
+function solve(id,c,r=baseReveal(id),action='draw'){
+  validate(id,c,r);
+  const n=sum(c),m=c.filter(x=>x>0).length;
+  let pm=new Map(),pointsPM=new Map(),chance=zero,mean=zero,score=zero,now=new Map(),next=new Map();
+  function put(map,arr,flag,w){
+    const key=arr.join(',')+'/'+flag;
+    if(map.has(key)){const old=map.get(key);old.w=old.w.add(w)}
+    else map.set(key,{arr,flag,w})
+  }
+  function finish(t,w,hit,points=0){
+    pm.set(t,(pm.get(t)||zero).add(w));
+    if(hit)chance=chance.add(w);
+    if(t!=='9+')mean=mean.add(w.times(t));
+    score=score.add(w.times(points));
+    if(id===12||id===23)pointsPM.set(points,(pointsPM.get(points)||zero).add(w))
+  }
+  if(id===15){
+    c.forEach((k,i)=>{if(k){const a=c.slice();a[i]--;put(now,a,0,new Q(k,n))}})
+  }else if(id===17&&action==='stop'){
+    finish(0,one,false,3)
+  }else{
+    const live=c.map((k,i)=>k-((action==='shuffle' && id===20)?0:(r[i]||0)));
+    put(now,live,-1,one)
+  }
+  for(let t=1;now.size;t++){
+    if(t>n+1 && id!==1)throw Error('Draw limit');
+    if(t>8 && id===1)throw Error('Tail limit');
+    next=new Map();
+    for(const {arr,flag,w} of now.values()){
+      const left=sum(arr);
+      arr.forEach((k,i)=>{
+        if(k===0)return;
+        const v=w.times(k,left),a=arr.slice();a[i]--;
+        const apple=i===0,kinds=c.reduce((z,x,j)=>z+(x>a[j]?1:0),0);
+        let done=false,hit=false,tag=-1,points=0;
+        switch(id){
+          case 1:
+            if(!apple){
+              if(t===8){finish('9+',v,false);mean=mean.add(v.times(8*c[0]+n,c[0]))}
+              else put(next,arr,-1,v);
+              return
+            }
+            done=true;hit=t<=3;break;
+          case 2:case 5:done=apple;hit=t<=3;break;
+          case 3:done=a[0]===0;hit=t<=10;break;
+          case 4:done=a[0]+a[1]===0;hit=i===1;break;
+          case 6:done=c[i]-a[i]===2;hit=t<=3;break;
+          case 7:done=c[0]-a[0]===3;hit=t<=6;break;
+          case 8:case 20:done=true;hit=apple;break;
+          case 9:done=apple;hit=n-t>=4;break;
+          case 10:tag=t%2?i:-1;hit=!(t%2)&&i===flag;done=hit||t===n;break;
+          case 11:done=t===n-1;hit=a[1]===1;break;
+          case 12:done=t===4;hit=kinds===4;points=kinds;break;
+          case 13:tag=t%2?i:-1;done=!(t%2)&&(apple||flag===0);hit=t<=4;break;
+          case 14:done=a[i]===0;hit=t<=4;break;
+          case 15:done=apple||left===1;hit=apple;break;
+          case 16:tag=flag;
+            if(apple&&flag===1)done=true;
+            else if(apple){a[0]++;tag=1}
+            hit=t<=4;break;
+          case 17:done=true;hit=apple;points=apple?6:0;break;
+          case 18:done=apple;hit=t<=2;break;
+          case 19:done=kinds===m;hit=t<=4;break;
+          case 21:done=c[4]-a[4]===2;hit=t<=4;break;
+          case 22:tag=i;done=t===n;hit=i===flag;break;
+          case 23:done=t===4;hit=kinds>=3;points=kinds;break;
+          case 24:done=apple||c[1]-a[1]===2;hit=apple;break;
+          default:throw Error('Rule number')
+        }
+        if(done)finish(t,v,hit,points);
+        else put(next,a,tag,v)
+      })
+    }
+    now=next
+  }
+  if([...pm.values()].reduce((z,x)=>z.add(x),zero).test(one)!==0)throw Error('Incomplete distribution');
+  return {chance,mean,pointsPM,turns:id===13?mean.times(1,2):mean,score,pm:[...pm].map(([draw,p])=>({draw:String(draw),p}))}
+}
+
+const $=id=>document.getElementById(id),$$=q=>[...document.querySelectorAll(q)];
+const KEY='wr.game.vol02.orchard.v1',labels=['apple','pear','plum','grape','blank'];
+const pad=n=>String(n).padStart(2,'0');
+const ids=BOOK.map(x=>x.id);
+const fresh=()=>({id:1,open:false,done:[],saved:{}});
+let state=fresh(),pick,book;
+function saveWarning(){$('storage').textContent='Storage is unavailable. Your work will stay open for this visit only.'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){saveWarning()}}
+try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&Array.isArray(x.done)&&x.saved&&typeof x.saved==='object'){
+    state.open=x.open===true;
+    state.id=ids.includes(x.id)&&(x.id<3||state.open)?x.id:1;
+    state.done=ids.filter(i=>x.done.includes(i)&&(i<3||state.open));
+    for(const j of ids){
+      const a=x.saved[j];
+      if(a&&(j<3||state.open)&&[j,1,2,...(state.open?[3,6,14,19]:[])].includes(a.mode)&&
+         Array.isArray(a.c)&&a.c.length===(a.mode===21?5:4)&&Array.isArray(a.r)&&a.r.length===4&&
+         a.r.every(v=>Number.isInteger(v)&&v>=0&&v<=8)&&['draw','shuffle','stop'].includes(a.action)){
+        try{validate(a.mode,a.c,a.r);state.saved[j]=a}catch(e){}
+      }
+    }
+  }
+}catch(e){saveWarning()}
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const deckDesc=c=>c.map((k,i)=>k?k+' '+labels[i]+(k===1?'':'s'):'').filter(Boolean).join(', ');
+const numDesc=v=>v.dec()+' ('+v+')';
+const emptyPick=()=>({mode:book.id,c:book.counts.slice(),r:baseReveal(book.id),action:'draw'});
+const isBase=()=>JSON.stringify(pick)===JSON.stringify(emptyPick());
+const text=(id,t)=>{$(id).textContent=t};
+const err=t=>text('warning',t);
+const msg=t=>text('notice',t);
+const announce=t=>text('announcement',t);
+function progress(){
+  text('progress',state.done.length+' of 24 complete');
+  $('meter').innerHTML=ids.map((j,i)=>'<span class="'+(i<state.done.length?'done':'')+'"></span>').join('');
+  const yes=state.done.includes(book.id);
+  text('done',yes?'Completed · Undo':'Mark complete');
+  $('done').setAttribute('aria-pressed',yes);
+  $('accessBtn').hidden=state.open;
+  text('available',state.open?'All 24 experiments are open.':'You can try 01 and 02 now. Use Book code to open the other 22.');
+  $('catalog').innerHTML=BOOK.map(b=>{
+    const locked=!state.open&&b.id>2;
+    const tag=locked?'Locked':state.done.includes(b.id)?'Complete':b.id===book.id?'In view':'Open';
+    return '<button data-id="'+b.id+'" '+(locked?'disabled ':'')+(b.id===book.id?'aria-current="true"':'')+'><span class="small">'+pad(b.id)+' · Page '+b.page+' · '+tag+'</span>'+b.title+'</button>'
+  }).join('');
+  $$('[data-back]').forEach(b=>b.disabled=book.id===1);
+  $$('[data-next]').forEach(b=>{b.disabled=book.id===24;b.textContent=!state.open&&book.id===2?'Unlock more':'Next →'})
+}
+function toggle(box,btn,show){
+  $(box).hidden=!show;$(btn).setAttribute('aria-expanded',show)
+}
+function showShelf(on){
+  toggle('shelf','browse',on);if(on){$('closeShelf').focus();$('shelf').scrollIntoView({block:'start'})}
+}
+function showAccess(on){
+  if(state.open)return;
+  toggle('access','accessBtn',on);
+  if(on){$('code').focus();$('access').scrollIntoView({block:'start'})}
+}
+function choose(j,move=true){
+  if(!ids.includes(j))return;
+  if(j>2&&!state.open){showAccess(true);return}
+  state.id=j;book=BOOK[j-1];pick=structuredClone(state.saved[j]||emptyPick());
+  $('edit').open=!isBase();$('rows').open=false;$('method').open=false;
+  showShelf(false);showAccess(false);msg('');
+  text('number','Experiment '+pad(j));text('page','Page '+book.page);
+  text('title',book.title);text('deckText',book.deck);text('ruleText',book.rule);
+  text('targetText','Target · '+book.target);
+  $('deck').innerHTML=book.counts.map((k,i)=>k?'<div class="card"><svg viewBox="0 0 80 80"><use href="#'+labels[i]+'"/></svg><b>'+k+'</b> '+cap(labels[i])+(k===1?'':'s')+'</div>':'').join('');
+  $('work').innerHTML='<p class="note">'+book.formula+'</p><p>'+book.explanation+'</p><p>'+book.mean_work+'</p>';
+  progress();setupEditor();draw();
+  if(move){$('title').focus();$('toolbar').scrollIntoView({block:'start'})}
+}
+const choices={1:'Replace · First apple',2:'Set aside · First apple',3:'Set aside · Last apple',6:'First repeat',14:'One kind runs out',19:'One of each kind'};
+function picker(c,group,limit=8){
+  return c.map((k,i)=>'<label>'+cap(labels[i])+'s<select data-'+group+'="'+i+'">'+
+    Array.from({length:limit+1},(_,j)=>'<option'+(j===k?' selected':'')+'>'+j+'</option>').join('')+'</select></label>').join('')
+}
+function setupEditor(){
+  const modes=[book.id,...(state.open?[1,2,3,6,14,19]:[1,2]).filter(i=>i!==book.id)];
+  $('mode').innerHTML=modes.map(i=>'<option value="'+i+'"'+(i===pick.mode?' selected':'')+'>'+(i===book.id?'Book rule · '+pad(i):choices[i])+'</option>').join('');
+  $('counts').innerHTML=picker(pick.c,'c');
+  let extra='';
+  if(pick.mode===17){
+    extra='<p>Three apples are already in the basket. How many pears can you see on the table?</p><label>Pears shown<select data-r="1">'+
+      Array.from({length:9},(_,k)=>'<option'+(k===pick.r[1]?' selected':'')+'>'+k+'</option>').join('')+
+      '</select></label><label>Basket choice<select id="action"><option value="draw">Draw one</option><option value="stop">Stop for 3 points</option></select></label>'
+  }
+  if(pick.mode===20){
+    extra='<label>Try a table<select id="preset"><option value="manual">Choose cards below</option><option value="0">0 apples, 3 pears, 2 plums</option><option value="1">1 apple, 2 pears, 2 plums</option><option value="2">2 apples, 2 pears, 1 plum</option><option value="3">3 apples, 1 pear, 1 plum</option><option value="4">4 apples, 1 pear</option></select></label><fieldset><legend>Five cards shown</legend><div class="pickers">'+picker(pick.r,'r',5)+'</div></fieldset><label>Table choice<select id="action"><option value="draw">Keep five out</option><option value="shuffle">Reshuffle all</option></select></label>'
+  }
+  $('extra').innerHTML=extra;
+  if($('action'))$('action').value=pick.action
+}
+function currentEvent(id,action){
+  const event=['','First apple by draw 3, replacing misses','First apple by draw 3, setting misses aside','Last apple by draw 10','Last pear after the last apple','First apple by draw 3, setting misses aside','Any repeat by draw 3','Third apple by draw 6','Apple next, after showing a pear and a plum','At least four cards left at the first apple','At least one matching pair in separate two-card groups','A pear left undrawn','Four different fruits in four draws','An apple within two turns of two cards each','Any fruit runs out by draw 4','Find an apple after removing a hidden card','Second apple by draw 4, returning only the first apple','An apple on the extra draw','First apple within two new draws after a pear','One of each fruit by draw 4','Next card is an apple','Second blank by draw 4','Final two cards match','Three or more points in four draws','First apple before the second pear'];
+  if(id===17&&action==='stop')return 'An apple on an extra draw (no draw taken)';
+  if(id===20)return event[id]+(action==='shuffle'?' after reshuffling':' with five cards out');
+  return event[id]
+}
+function chart(rows,title,axis='Draws'){
+  const h=rows.length*32;
+  const desc=rows.map(x=>x[0]+' — '+x[1]).join(', ');
+  return '<div><b>'+axis+'</b>'+rows.map(x=>'<div>'+x[0]+'</div>').join('')+'</div>'+
+    '<div><div aria-hidden="true"> </div><svg role="img" aria-label="'+title+'. '+desc+'" style="margin-top:32px" width="100%" height="'+h+'">'+
+    rows.map((x,i)=>'<rect width="100%" y="'+(i*32+6)+'" height="20" rx="3" fill="#e8ebdf"/><rect width="'+x[2]+'%" y="'+(i*32+6)+'" height="20" rx="3" fill="#3F6B3A"/>').join('')+
+    '</svg></div><div><b>'+title+'</b>'+rows.map(x=>'<div>'+x[1]+'</div>').join('')+'</div>'
+}
+const pmChart=z=>chart(z.pm.map(({draw,p})=>[draw,p.pct(),100*p.asNum()]),'Chance');
+function pairing(c,id){
+  const left=solve(1,c),right=solve(2,c),high=Math.max(left.turns.asNum(),right.turns.asNum()),alt=id===1?right:left;
+  let h='<h3>Same deck, two rules</h3><p>Look for an apple by draw 3. Each card costs one turn.</p>';
+  h+='<div class="chart">'+chart([['Replace',left.chance.pct(),100*left.chance.asNum()],['Set aside',right.chance.pct(),100*right.chance.asNum()]],'Chance','Misses')+'</div>';
+  h+='<div class="chart">'+chart([['Replace',left.turns.dec(),100*left.turns.asNum()/high],['Set aside',right.turns.dec(),100*right.turns.asNum()/high]],'Mean turns','Misses')+'</div>';
+  h+='<p class="muted">The turn scale goes up to '+left.turns.dec()+' turns. Chance bars run from 0 to 100%.</p>';
+  h+='<details><summary>'+(id===1?'Set aside':'Replace')+' · Full comparison</summary><p>Chance '+alt.chance+' · Mean draws '+alt.mean+'</p><div class="chart">'+pmChart(alt)+'</div>'+
+     (alt.pm.some(x=>x.draw==='9+')?'<p>9+ includes every finish after eight draws.</p>':'')+
+     '<table><caption>Exact chances by draw</caption><thead><tr><th scope="col">Draws</th><th scope="col">Exact</th><th scope="col">Chance</th></tr></thead><tbody>'+
+     bodyRows(alt)+'</tbody></table></details>';
+  return h
+}
+const bodyRows=z=>z.pm.map(({draw,p})=>'<tr><th scope="row">'+draw+'</th><td>'+p+'</td><td>'+p.pct()+'</td></tr>').join('');
+function insight(id,z,c,r){
+  const n=sum(c);let a='';
+  if(id===8||id===18){
+    const before=new Q(c[0],n),after=new Q(c[0],n-sum(r));
+    a='<strong>Chance of an apple on one draw</strong><div class="chart">'+chart([['Full deck',before.pct(),before.asNum()*100],['Now',after.pct(),after.asNum()*100]],'Chance','Setup')+'</div><p>The starting chance is '+before+'. After setup it is '+after+'.</p>'
+  }
+  if(id===9)a='Mean cards left in the deck · '+numDesc(new Q(n).add(z.mean.times(-1)));
+  if(id===10)a='No matching pair · '+one.add(z.chance.times(-1)).pct()+'. The last row counts both a match on the last pair and running out.';
+  if(id===11)a='Each card has the same chance to be last. '+c.map((k,i)=>k?cap(labels[i])+' '+new Q(k,n):'').filter(Boolean).join(' · ');
+  if(id===12||id===23){
+    a='<strong>Mean '+(id===23?'points':'kinds')+' · '+numDesc(z.score)+'</strong><div class="chart">'+
+      chart([...z.pointsPM].sort((a,b)=>a[0]-b[0]).map(([k,p])=>[k,p.pct(),p.asNum()*100]),'Chance',id===23?'Points':'Kinds')+'</div>'+
+      '<p>'+[...z.pointsPM].sort((a,b)=>a[0]-b[0]).map(([k,p])=>k+' '+(id===23?(k===1?'point':'points'):(k===1?'kind':'kinds'))+' · '+p).join(' / ')+'</p>'
+  }
+  if(id===13)a='<strong>Mean turns · '+numDesc(z.turns)+'</strong><p>Two cards make one turn, even when the first card is an apple.</p><div class="chart">'+chart([['Cards',z.mean.dec(),100],['Turns',z.turns.dec(),50]],'Mean','Unit')+'</div>';
+  if(id===17){
+    const draw=solve(17,c,r,'draw'),stop=new Q(3),diff=draw.score.test(stop);
+    a='<strong>'+(diff>0?'Draw for a higher average.':diff<0?'Stop for a higher average.':'Tie on average. Stopping locks in 3 points.')+'</strong><p>Stop · 3 points. Draw · '+numDesc(draw.score)+' points on average. Drawing beats stopping when more than half the remaining cards are apples.</p>'
+  }
+  if(id===20){
+    const keep=solve(20,c,r,'draw').chance,back=new Q(c[0],n),diff=keep.test(back);
+    a='<strong>'+(diff>0?'Keep the five cards out.':diff<0?'Reshuffle all the cards.':'The two choices tie.')+'</strong><p>Keep out · '+keep.pct()+' ('+keep+'). Reshuffle · '+back.pct()+' ('+back+'). Compare the proportion of apples on display with the proportion in the starting deck.</p>'
+  }
+  return a
+}
+function draw(){
+  const {mode:id,c,r,action}=pick;
+  const base=isBase();let z;
+  err('');$('see').disabled=false;
+  try{z=solve(id,c,r,action)}
+  catch(e){
+    if(!(e instanceof RangeError))throw e;
+    err(e.message);$('resultBody').hidden=true;$('see').disabled=true;$('pairing').innerHTML='';
+    text('answerTitle','Check your setup');text('goal',e.message);
+    return
+  }
+  state.saved[book.id]=structuredClone(pick);save();$('resultBody').hidden=false;
+  text('answerTitle',base?'Book results':'Your variation');
+  const event=base?book.target:currentEvent(id,action);
+  text('goal',event);
+  text('chance',z.chance.pct());text('chanceExact',String(z.chance));
+  text('mean',z.mean.dec());text('meanExact',String(z.mean));
+  $('distribution').innerHTML=pmChart(z);
+  let caption=z.pm.some(x=>x.draw==='9+')?'9+ includes every finish after eight draws. The mean includes the entire tail.':
+    z.pm.length===1?'The draw count is fixed. The target has its own probability above.':
+    'Each row gives the chance of finishing on that draw count.';
+  if(!base)caption+=' Starting deck · '+deckDesc(c)+'.';
+  if(id===13)caption+=' A single turn covers two draws.';
+  text('caption',caption);
+  $('probabilities').innerHTML=bodyRows(z);
+  $('insight').innerHTML=insight(id,z,c,r);
+  $('pairing').innerHTML=[1,2,5].includes(id)?pairing(c,id):'';
+  $('variantChart').innerHTML='';
+  if(!base){
+    const orig=solve(book.id,book.counts),k=orig.turns.test(z.turns)>0?orig.turns:z.turns;
+    let detail='<h3>What changed?</h3><p>Book · '+book.target+'.<br>Yours · '+event+'.</p>';
+    detail+='<div class="chart">'+chart([['Book',orig.chance.pct(),100*orig.chance.asNum()],['Yours',z.chance.pct(),100*z.chance.asNum()]],'Chance','Setup')+'</div>';
+    detail+='<div class="chart">'+chart([['Book',orig.turns.dec(),100*orig.turns.asNum()/k.asNum()],['Yours',z.turns.dec(),100*z.turns.asNum()/k.asNum()]],'Mean turns','Setup')+'</div>';
+    detail+='<p>Mean turns · '+orig.turns+' in the book and '+z.turns+' here. The turn scale goes up to '+k.dec()+' turns.</p>';
+    if(id!==book.id)detail+='<p>These rules use different targets. Compare the time each takes before judging the odds.</p>';
+    $('variantChart').innerHTML=detail;
+  }
+  $('method').hidden=!base;
+  announce(event+'. Probability '+z.chance.pct()+'. Mean draws '+z.mean.dec()+'.')
+}
+$('edit').addEventListener('change',e=>{
+  const x=e.target;
+  if(x.id==='mode'){
+    const mode=Number(x.value);
+    pick={mode,c:pick.c.slice(0,4),r:baseReveal(mode),action:'draw'};
+    if(mode===21)pick.c.push(book.counts[4]);
+    setupEditor();$('mode').focus()
+  }else if(x.id==='preset'){
+    if(x.value==='manual')return;
+    pick.r=[[0,3,2,0],[1,2,2,0],[2,2,1,0],[3,1,1,0],[4,1,0,0]][+x.value];
+    $$('[data-r]').forEach(f=>f.value=pick.r[+f.dataset.r]);
+  }else if(x.id==='action')pick.action=x.value;
+  else if(x.dataset.c!==undefined)pick.c[Number(x.dataset.c)]=Number(x.value);
+  else if(x.dataset.r!==undefined){pick.r[Number(x.dataset.r)]=Number(x.value);if($('preset'))$('preset').value='manual'}
+  draw()
+});
+$('restore').onclick=()=>{pick=emptyPick();setupEditor();draw();announce('Book setup restored.')};
+$('jump').onclick=$('see').onclick=()=>{$('answerTitle').focus();$('answerTitle').scrollIntoView({block:'start'})};
+$('done').onclick=()=>{
+  const j=book.id;
+  state.done=state.done.includes(j)?state.done.filter(i=>i!==j):[...state.done,j];
+  save();progress();announce($('progress').textContent)
+};
+$('browse').onclick=()=>showShelf($('shelf').hidden);
+$('closeShelf').onclick=()=>{showShelf(false);$('browse').focus()};
+$('accessBtn').onclick=()=>showAccess($('access').hidden);
+$('catalog').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)choose(+b.dataset.id)};
+$$('[data-back]').forEach(b=>b.onclick=()=>choose(book.id-1));
+$$('[data-next]').forEach(b=>b.onclick=()=>choose(book.id+1));
+$('unlock').onclick=()=>{
+  if($('code').value!=='8002'){
+    text('unlockText','That code did not match. Check page 243 and try again.');$('code').focus();$('code').select();return
+  }
+  $('code').value='';text('unlockText','');state.open=true;save();
+  toggle('access','accessBtn',false);progress();setupEditor();msg('All 24 experiments are open on this device.');showShelf(true)
+};
+$('code').onkeyup=e=>{if(e.key==='Enter')$('unlock').click()};
+$('reset').onclick=()=>{$('resetBox').hidden=false;$('cancel').focus()};
+$('cancel').onclick=()=>{$('resetBox').hidden=true;$('reset').focus()};
+$('confirm').onclick=()=>{
+  $('resetBox').hidden=true;$('code').value='';text('unlockText','');
+  state=fresh();choose(1);msg('Your lab is reset. Experiments 01 and 02 are ready.')
+};
+choose(state.id,false)
+
+</script>
+</body>
+</html>
